@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>نشاط تفاعلي - تحديد العنصر</title>
+<style>
+body { font-family: Arial; background:#f7f7f7; padding:20px; }
+.card { background:white; padding:15px; margin:10px; border-radius:8px; width:260px; cursor:pointer; border:1px solid #aaa;}
+.dropzone { width:300px; min-height:60px; border:2px dashed #555; margin:10px; padding:10px; border-radius:8px;}
+.container { display:flex; flex-wrap:wrap; gap:20px; }
+</style>
+</head>
+<body>
+
+<h2>🎯 نشاط تفاعلي: اسحب العنصر إلى الوصف الصحيح</h2>
+
+<div class="container">
+    <div class="card" draggable="true" id="Li">Li — الليثيوم</div>
+    <div class="card" draggable="true" id="Mg">Mg — المغنيسيوم</div>
+    <div class="card" draggable="true" id="Al">Al — الألومنيوم</div>
+    <div class="card" draggable="true" id="C">C — الكربون</div>
+    <div class="card" draggable="true" id="Si">Si — السيليكون</div>
+    <div class="card" draggable="true" id="Ar">Ar — الأرجون</div>
+</div>
+
+<hr>
+
+<h3>أسقط العنصر الصحيح هنا:</h3>
+
+<div class="dropzone" id="q1">1- المجموعة الأولى الدورة الثالثة</div>
+<div class="dropzone" id="q2">2- المجموعة الثامنة الدورة الثانية</div>
+<div class="dropzone" id="q3">3- الدورة الثانية المجموعة الرابعة</div>
+<div class="dropzone" id="q4">4- المجموعة الثالثة الدورة السادسة</div>
+<div class="dropzone" id="q5">5- الدورة الرابعة المجموعة الأولى</div>
+<div class="dropzone" id="q6">6- المجموعة السادسة الدورة الثانية</div>
+
+<script>
+const cards = document.querySelectorAll(".card");
+const zones = document.querySelectorAll(".dropzone");
+
+cards.forEach(card => {
+    card.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("text", e.target.id);
+    });
+});
+
+zones.forEach(zone => {
+    zone.addEventListener("dragover", e => e.preventDefault());
+    zone.addEventListener("drop", e => {
+        let id = e.dataTransfer.getData("text");
+        e.target.appendChild(document.getElementById(id));
+    });
+});
+</script>
+
+</body>
+</html>
